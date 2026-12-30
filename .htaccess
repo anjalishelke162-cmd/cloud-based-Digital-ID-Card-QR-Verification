@@ -1,0 +1,13 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:app|bin|database|storage|vendor)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:\.env(?:\..*)?|composer\.(?:json|lock|phar)|composer-setup\.php|README\.md|\.gitignore)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(\.env(\..*)?|composer\.(json|lock|phar)|composer-setup\.php|README\.md|\.gitignore)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

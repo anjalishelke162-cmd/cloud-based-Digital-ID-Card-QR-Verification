@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Id/public/
+
+    # Serve existing files (CSS, JavaScript, uploaded content) directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Send application routes such as /register and /dashboard to the router.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
